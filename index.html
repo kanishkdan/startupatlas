@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Startup Atlas India | The Battle for Supremacy</title>
+    <meta name="description" content="India's startup geography visualized. See which city dominates the ₹12.5 Lakh Crore new economy.">
+    <meta property="og:title" content="Startup Atlas India - The Battle for Supremacy">
+    <meta property="og:description" content="3 cities. 20 giants. ₹12.5L Cr at stake. The definitive map of India's startup landscape.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Startup Atlas India">
+    <meta name="twitter:description" content="Which Indian city really dominates startups? The answer might surprise you.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-deep: #050508;
+            --bg-card: rgba(12, 12, 20, 0.9);
+            --bengaluru: #00ff88;
+            --bengaluru-dim: #00cc6a;
+            --bengaluru-glow: rgba(0, 255, 136, 0.4);
+            --delhi: #ffd700;
+            --delhi-dim: #ccac00;
+            --delhi-glow: rgba(255, 215, 0, 0.4);
+            --mumbai: #ff6b35;
+            --mumbai-dim: #cc5529;
+            --mumbai-glow: rgba(255, 107, 53, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.5);
+            --text-muted: rgba(255, 255, 255, 0.3);
+            --border-subtle: rgba(255, 255, 255, 0.06);
+            --glass: rgba(255, 255, 255, 0.02);
+            --negative: #ff3860;
+            --positive: #00ff88;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Chakra Petch', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Ticker */
+        .ticker-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            background: rgba(0,0,0,0.9);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 200;
+            overflow: hidden;
+        }
+
+        .ticker {
+            display: flex;
+            animation: ticker-scroll 60s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 2rem;
+            height: 36px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .ticker-name {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .ticker-value {
+            color: var(--text-secondary);
+        }
+
+        .ticker-city {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .ticker-city.bengaluru { background: var(--bengaluru); box-shadow: 0 0 8px var(--bengaluru); }
+        .ticker-city.delhi { background: var(--delhi); box-shadow: 0 0 8px var(--delhi); }
+        .ticker-city.mumbai { background: var(--mumbai); box-shadow: 0 0 8px var(--mumbai); }
+
+        /* Background */
+        .bg-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .aurora {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background:
+                radial-gradient(ellipse 60% 40% at 30% 30%, var(--bengaluru-glow) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 35% at 70% 25%, var(--delhi-glow) 0%, transparent 50%),
+                radial-gradient(ellipse 55% 45% at 50% 70%, var(--mumbai-glow) 0%, transparent 50%);
+            animation: aurora-drift 25s ease-in-out infinite;
+            opacity: 0.25;
+        }
+
+        @keyframes aurora-drift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(3%, -3%) rotate(2deg) scale(1.05); }
+            66% { transform: translate(-3%, 3%) rotate(-2deg) scale(0.95); }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 70% 50% at 50% 40%, black 0%, transparent 70%);
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 36px;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            background: linear-gradient(to bottom, rgba(5, 5, 8, 0.98), rgba(5, 5, 8, 0.8), transparent);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            position: relative;
+        }
+
+        .logo-ring {
+            position: absolute;
+            border-radius: 50%;
+            animation: logo-orbit 4s linear infinite;
+        }
+
+        .logo-ring:nth-child(1) {
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--delhi);
+            opacity: 0.8;
+        }
+
+        .logo-ring:nth-child(2) {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            border: 2px solid var(--bengaluru);
+            animation-direction: reverse;
+            animation-duration: 3s;
+            opacity: 0.8;
+        }
+
+        .logo-ring:nth-child(3) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border: 2px solid var(--mumbai);
+            animation-duration: 2s;
+            opacity: 0.8;
+        }
+
+        @keyframes logo-orbit {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.2em;
+            background: linear-gradient(135deg, var(--delhi) 0%, var(--bengaluru) 50%, var(--mumbai) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--bengaluru);
+            border-radius: 50%;
+            animation: live-pulse 1.5s ease-in-out infinite;
+            box-shadow: 0 0 10px var(--bengaluru);
+        }
+
+        @keyframes live-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.2); }
+        }
+
+        /* Main */
+        main {
+            position: relative;
+            z-index: 10;
+            padding-top: 36px;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-map {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--delhi);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 30px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--delhi));
+        }
+
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            line-height: 0.95;
+            letter-spacing: 0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title .line {
+            display: block;
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards;
+        }
+
+        .hero-title .line:nth-child(1) { animation-delay: 0.1s; }
+        .hero-title .line:nth-child(2) { animation-delay: 0.2s; }
+        .hero-title .line:nth-child(3) { animation-delay: 0.3s; }
+
+        .hero-title .gradient {
+            background: linear-gradient(135deg, var(--delhi) 0%, var(--bengaluru) 50%, var(--mumbai) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards;
+            animation-delay: 0.4s;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            opacity: 0;
+            animation: fade-up 0.8s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .hero-stat {
+            background: var(--glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .hero-stat:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .hero-stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.02em;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        /* India Map */
+        .india-map-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            opacity: 0;
+            animation: fade-up 1s ease forwards;
+            animation-delay: 0.6s;
+        }
+
+        .india-map-bg {
+            width: 100%;
+            height: auto;
+            opacity: 0.4;
+            filter: invert(1) brightness(0.5) sepia(1) hue-rotate(180deg) saturate(0.3);
+            pointer-events: none;
+        }
+
+        .connection-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .city-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .city-node-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .city-node-dot {
+            width: var(--node-size, 40px);
+            height: var(--node-size, 40px);
+            border-radius: 50%;
+            background: var(--node-color);
+            box-shadow: 0 0 40px var(--node-glow), 0 0 80px var(--node-glow);
+            animation: node-pulse 2s ease-in-out infinite;
+            transition: all 0.4s ease;
+        }
+
+        .city-node:hover .city-node-dot {
+            transform: scale(1.2);
+            box-shadow: 0 0 60px var(--node-glow), 0 0 120px var(--node-glow);
+        }
+
+        @keyframes node-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        .city-node-ring {
+            position: absolute;
+            width: calc(var(--node-size, 40px) + 20px);
+            height: calc(var(--node-size, 40px) + 20px);
+            border: 1px solid var(--node-color);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: ring-expand 2s ease-out infinite;
+        }
+
+        .city-node-ring:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes ring-expand {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        .city-node-label {
+            position: absolute;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+            background: rgba(5,5,8,0.9);
+            padding: 0.35rem 0.7rem;
+            border-radius: 4px;
+            border: 1px solid var(--node-color);
+            opacity: 1;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .city-node:hover .city-node-label {
+            background: rgba(5,5,8,1);
+            transform: scale(1.05);
+        }
+
+        .city-node.delhi .city-node-label { top: -50px; left: 50%; transform: translateX(-50%); }
+        .city-node.bengaluru .city-node-label { bottom: -50px; left: 50%; transform: translateX(-50%); }
+        .city-node.mumbai .city-node-label { right: calc(100% + 15px); top: 50%; transform: translateY(-50%); left: auto; }
+
+        .city-node:hover.delhi .city-node-label { transform: translateX(-50%) scale(1.05); }
+        .city-node:hover.bengaluru .city-node-label { transform: translateX(-50%) scale(1.05); }
+        .city-node:hover.mumbai .city-node-label { transform: translateY(-50%) scale(1.05); }
+
+        .city-node.delhi { --node-color: var(--delhi); --node-glow: var(--delhi-glow); --node-size: 20px; top: 30%; left: 32%; }
+        .city-node.bengaluru { --node-color: var(--bengaluru); --node-glow: var(--bengaluru-glow); --node-size: 18px; top: 77%; left: 33%; }
+        .city-node.mumbai { --node-color: var(--mumbai); --node-glow: var(--mumbai-glow); --node-size: 14px; top: 58%; left: 15%; }
+
+        /* Connection Lines */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .connection-lines svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .connection-line {
+            stroke: url(#line-gradient);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-dasharray: 8 6;
+            opacity: 0.5;
+            animation: dash-flow 15s linear infinite;
+        }
+
+        @keyframes dash-flow {
+            to { stroke-dashoffset: -100; }
+        }
+
+        /* City name badges - always visible */
+        .city-badge {
+            position: absolute;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            color: var(--badge-color);
+            text-shadow: 0 0 20px var(--badge-glow);
+        }
+
+        .city-badge.delhi { --badge-color: var(--delhi); --badge-glow: var(--delhi-glow); top: 20%; left: 38%; }
+        .city-badge.mumbai { --badge-color: var(--mumbai); --badge-glow: var(--mumbai-glow); top: 47%; left: 4%; }
+        .city-badge.bengaluru { --badge-color: var(--bengaluru); --badge-glow: var(--bengaluru-glow); top: 86%; left: 38%; }
+
+        /* Section Styles */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .section-title-area {
+            display: flex;
+            align-items: flex-end;
+            gap: 1.5rem;
+        }
+
+        .section-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            line-height: 0.8;
+            background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, transparent 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title-group {
+            padding-bottom: 0.3rem;
+        }
+
+        .section-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--bengaluru);
+            margin-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            letter-spacing: 0.05em;
+        }
+
+        /* The Zomato Effect Toggle */
+        .effect-toggle {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.75rem 1.25rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .effect-toggle:hover {
+            border-color: var(--delhi);
+            background: rgba(255,215,0,0.05);
+        }
+
+        .effect-toggle.active {
+            border-color: var(--delhi);
+            background: rgba(255,215,0,0.1);
+        }
+
+        .effect-toggle-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        .effect-toggle.active .effect-toggle-label {
+            color: var(--delhi);
+        }
+
+        .toggle-switch {
+            width: 44px;
+            height: 24px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .effect-toggle.active .toggle-switch {
+            background: var(--delhi);
+        }
+
+        .effect-toggle.active .toggle-switch::after {
+            left: 23px;
+            background: var(--bg-deep);
+        }
+
+        /* Battle Visualization */
+        .battle-viz {
+            margin-top: 2rem;
+        }
+
+        .battle-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .battle-bar-item {
+            position: relative;
+        }
+
+        .battle-bar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .battle-bar-city {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .battle-bar-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .battle-bar-dot.delhi { background: var(--delhi); box-shadow: 0 0 15px var(--delhi-glow); }
+        .battle-bar-dot.bengaluru { background: var(--bengaluru); box-shadow: 0 0 15px var(--bengaluru-glow); }
+        .battle-bar-dot.mumbai { background: var(--mumbai); box-shadow: 0 0 15px var(--mumbai-glow); }
+
+        .battle-bar-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .battle-bar-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            margin-left: 0.75rem;
+        }
+
+        .battle-bar-tag.winner {
+            background: rgba(255,215,0,0.2);
+            color: var(--delhi);
+            border: 1px solid var(--delhi);
+        }
+
+        .battle-bar-values {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .battle-bar-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .battle-bar-percent {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .battle-bar-track {
+            height: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .battle-bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            position: relative;
+            transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 1rem;
+        }
+
+        .battle-bar-fill.delhi { background: linear-gradient(90deg, var(--delhi-dim), var(--delhi)); box-shadow: 0 0 30px var(--delhi-glow); }
+        .battle-bar-fill.bengaluru { background: linear-gradient(90deg, var(--bengaluru-dim), var(--bengaluru)); box-shadow: 0 0 30px var(--bengaluru-glow); }
+        .battle-bar-fill.mumbai { background: linear-gradient(90deg, var(--mumbai-dim), var(--mumbai)); box-shadow: 0 0 30px var(--mumbai-glow); }
+
+        .battle-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2));
+            animation: bar-shine 3s ease-in-out infinite;
+        }
+
+        @keyframes bar-shine {
+            0%, 100% { opacity: 0; transform: translateX(-50px); }
+            50% { opacity: 1; transform: translateX(0); }
+        }
+
+        .battle-bar-companies {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--bg-deep);
+            font-weight: 600;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .stat-box {
+            background: var(--glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-box:hover {
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .stat-box-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-box-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        /* Filter Controls */
+        .filter-controls {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.6rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: rgba(255,255,255,0.2);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.active {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .filter-btn.bengaluru.active { border-color: var(--bengaluru); color: var(--bengaluru); background: var(--bengaluru-glow); }
+        .filter-btn.delhi.active { border-color: var(--delhi); color: var(--delhi); background: var(--delhi-glow); }
+        .filter-btn.mumbai.active { border-color: var(--mumbai); color: var(--mumbai); background: var(--mumbai-glow); }
+        .filter-btn.profitable.active { border-color: var(--positive); color: var(--positive); }
+        .filter-btn.loss.active { border-color: var(--negative); color: var(--negative); }
+
+        /* Rankings */
+        .rankings-container {
+            margin-top: 2rem;
+        }
+
+        .rankings-header {
+            display: grid;
+            grid-template-columns: 50px 2fr 100px 1fr 1fr 1fr 100px;
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px 10px 0 0;
+            border: 1px solid var(--border-subtle);
+            border-bottom: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .rankings-header > div {
+            cursor: pointer;
+            transition: color 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .rankings-header > div:hover {
+            color: var(--text-primary);
+        }
+
+        .sort-arrow {
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .rankings-header > div.sorted .sort-arrow {
+            opacity: 1;
+        }
+
+        .ranking-row {
+            display: grid;
+            grid-template-columns: 50px 2fr 100px 1fr 1fr 1fr 100px;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-top: none;
+            align-items: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .ranking-row:last-child {
+            border-radius: 0 0 10px 10px;
+        }
+
+        .ranking-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--row-color);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .ranking-row:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .ranking-row:hover::before {
+            opacity: 1;
+        }
+
+        .ranking-row.bengaluru { --row-color: var(--bengaluru); }
+        .ranking-row.delhi { --row-color: var(--delhi); }
+        .ranking-row.mumbai { --row-color: var(--mumbai); }
+
+        .ranking-row.hidden {
+            display: none;
+        }
+
+        .rank-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .company-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .company-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .company-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        .city-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .city-pill.bengaluru { background: rgba(0,255,136,0.15); color: var(--bengaluru); border: 1px solid rgba(0,255,136,0.3); }
+        .city-pill.delhi { background: rgba(255,215,0,0.15); color: var(--delhi); border: 1px solid rgba(255,215,0,0.3); }
+        .city-pill.mumbai { background: rgba(255,107,53,0.15); color: var(--mumbai); border: 1px solid rgba(255,107,53,0.3); }
+
+        .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .profit-positive { color: var(--positive); }
+        .profit-negative { color: var(--negative); }
+
+        .status-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.25rem 0.5rem;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--border-subtle);
+        }
+
+        /* Company Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            padding: 2rem 2rem 1.5rem;
+            border-bottom: 1px solid var(--border-subtle);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-primary);
+        }
+
+        .modal-company-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-company-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .modal-body {
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .modal-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-stat {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .modal-stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-stat-value {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.75rem;
+            letter-spacing: 0.02em;
+        }
+
+        .modal-insight {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1), rgba(0,255,136,0.1));
+            border: 1px solid rgba(255,215,0,0.2);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .modal-insight-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--delhi);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-insight-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Treemap */
+        .treemap-container {
+            margin-top: 2rem;
+            height: 400px;
+            background: var(--glass);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .treemap {
+            display: flex;
+            flex-wrap: wrap;
+            height: 100%;
+            width: 100%;
+        }
+
+        .treemap-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0.75rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .treemap-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.05);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .treemap-item:hover::before {
+            opacity: 1;
+        }
+
+        .treemap-item:hover {
+            z-index: 10;
+        }
+
+        .treemap-item.bengaluru { background: linear-gradient(135deg, rgba(0,255,136,0.2), rgba(0,255,136,0.1)); border: 1px solid rgba(0,255,136,0.2); }
+        .treemap-item.delhi { background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,215,0,0.1)); border: 1px solid rgba(255,215,0,0.2); }
+        .treemap-item.mumbai { background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,107,53,0.1)); border: 1px solid rgba(255,107,53,0.2); }
+
+        .treemap-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            text-align: center;
+            margin-bottom: 0.25rem;
+        }
+
+        .treemap-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        /* Insights */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .insight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .insight-card:hover {
+            border-color: rgba(255,215,0,0.3);
+            box-shadow: 0 0 40px rgba(255,215,0,0.1);
+        }
+
+        .insight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 100% 0%, rgba(255,215,0,0.05) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .insight-card:hover::before {
+            opacity: 1;
+        }
+
+        .insight-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            position: absolute;
+            top: 0.5rem;
+            right: 1rem;
+            line-height: 1;
+            background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, transparent 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .insight-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.75rem;
+            max-width: 300px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .insight-text {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.9rem;
+            max-width: 350px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .insight-highlight {
+            color: var(--delhi);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.75rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--delhi), var(--bengaluru), var(--mumbai));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-info {
+            display: flex;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-column h4 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-label {
+                justify-content: center;
+            }
+
+            .hero-label::before {
+                display: none;
+            }
+
+            .hero-map {
+                margin-top: 3rem;
+            }
+
+            .india-map-container {
+                max-width: 400px;
+            }
+
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rankings-header,
+            .ranking-row {
+                grid-template-columns: 40px 1.5fr 80px 1fr 1fr;
+            }
+
+            .rankings-header > *:nth-child(6),
+            .rankings-header > *:nth-child(7),
+            .ranking-row > *:nth-child(6),
+            .ranking-row > *:nth-child(7) {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-map {
+                display: none;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-controls {
+                width: 100%;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+            }
+
+            .rankings-header,
+            .ranking-row {
+                grid-template-columns: 35px 1fr 70px 1fr;
+            }
+
+            .rankings-header > *:nth-child(5),
+            .ranking-row > *:nth-child(5) {
+                display: none;
+            }
+
+            .treemap-container {
+                height: 500px;
+            }
+
+            .modal-stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animate on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-deep);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.08);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.15);
+        }
+    </style>
+</head>
+<body>
+    <!-- Ticker -->
+    <div class="ticker-wrap">
+        <div class="ticker" id="ticker"></div>
+    </div>
+
+    <!-- Background -->
+    <div class="bg-effects">
+        <div class="aurora"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    <canvas id="particles"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">
+                <div class="logo-icon">
+                    <div class="logo-ring"></div>
+                    <div class="logo-ring"></div>
+                    <div class="logo-ring"></div>
+                </div>
+                <span class="logo-text">STARTUP ATLAS</span>
+            </div>
+            <div class="nav-links">
+                <a class="nav-link active" href="#hero">Overview</a>
+                <a class="nav-link" href="#battle">Battle</a>
+                <a class="nav-link" href="#rankings">Rankings</a>
+                <a class="nav-link" href="#insights">Insights</a>
+            </div>
+            <div class="nav-status">
+                <span class="live-dot"></span>
+                <span>Jan 2026</span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="hero-label">India's New Economy Intelligence</div>
+                <h1 class="hero-title">
+                    <span class="line">THE BATTLE</span>
+                    <span class="line">FOR <span class="gradient">STARTUP</span></span>
+                    <span class="line">SUPREMACY</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Three cities. Twenty giants. ₹12.5 Lakh Crore at stake.
+                    Which city truly dominates India's startup landscape?
+                </p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">₹<span class="counter" data-target="12.5">0</span>L Cr</div>
+                        <div class="hero-stat-label">Total Market Cap</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value"><span class="counter" data-target="20">0</span></div>
+                        <div class="hero-stat-label">Companies</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value"><span class="counter" data-target="55">0</span>%</div>
+                        <div class="hero-stat-label">Profitable</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">₹<span class="counter" data-target="5496">0</span> Cr</div>
+                        <div class="hero-stat-label">Top Profit (Zerodha)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-map">
+                <div class="india-map-container">
+                    <!-- India Map Background -->
+                    <img src="india.svg" alt="India Map" class="india-map-bg" />
+                    <!-- City Nodes -->
+                    <div class="city-node delhi" data-city="delhi">
+                        <div class="city-node-inner">
+                            <div class="city-node-ring"></div>
+                            <div class="city-node-ring"></div>
+                            <div class="city-node-dot"></div>
+                        </div>
+                        <div class="city-node-label">DELHI • ₹5.80L Cr</div>
+                    </div>
+                    <div class="city-node bengaluru" data-city="bengaluru">
+                        <div class="city-node-inner">
+                            <div class="city-node-ring"></div>
+                            <div class="city-node-ring"></div>
+                            <div class="city-node-dot"></div>
+                        </div>
+                        <div class="city-node-label">BENGALURU • ₹5.34L Cr</div>
+                    </div>
+                    <div class="city-node mumbai" data-city="mumbai">
+                        <div class="city-node-inner">
+                            <div class="city-node-ring"></div>
+                            <div class="city-node-ring"></div>
+                            <div class="city-node-dot"></div>
+                        </div>
+                        <div class="city-node-label">MUMBAI • ₹1.39L Cr</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Battle Section -->
+        <section class="section" id="battle">
+            <div class="section-header animate-on-scroll">
+                <div class="section-title-area">
+                    <div class="section-number">01</div>
+                    <div class="section-title-group">
+                        <div class="section-subtitle">The Arena</div>
+                        <h2 class="section-title">CITY BATTLE ROYALE</h2>
+                    </div>
+                </div>
+                <div class="effect-toggle active" id="zomatoToggle">
+                    <span class="effect-toggle-label">Include Zomato</span>
+                    <div class="toggle-switch"></div>
+                </div>
+            </div>
+
+            <div class="battle-viz animate-on-scroll">
+                <div class="battle-bars" id="battleBars">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+
+            <div class="stats-row animate-on-scroll">
+                <div class="stat-box">
+                    <div class="stat-box-value" id="totalMcap">₹12.5L Cr</div>
+                    <div class="stat-box-label">Total Market Cap</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value" id="avgMcap">₹62,684 Cr</div>
+                    <div class="stat-box-label">Avg per Company</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value" id="profitableCount">11/20</div>
+                    <div class="stat-box-label">Profitable</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-box-value" id="totalProfit">₹3,549 Cr</div>
+                    <div class="stat-box-label">Net Profit (All)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rankings Section -->
+        <section class="section" id="rankings">
+            <div class="section-header animate-on-scroll">
+                <div class="section-title-area">
+                    <div class="section-number">02</div>
+                    <div class="section-title-group">
+                        <div class="section-subtitle">The Leaderboard</div>
+                        <h2 class="section-title">TOP 20 RANKINGS</h2>
+                    </div>
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn bengaluru" data-filter="bengaluru">Bengaluru</button>
+                    <button class="filter-btn delhi" data-filter="delhi">Delhi-NCR</button>
+                    <button class="filter-btn mumbai" data-filter="mumbai">Mumbai</button>
+                    <button class="filter-btn profitable" data-filter="profitable">Profitable</button>
+                    <button class="filter-btn loss" data-filter="loss">Loss-Making</button>
+                </div>
+            </div>
+
+            <div class="rankings-container animate-on-scroll">
+                <div class="rankings-header">
+                    <div class="sorted" data-sort="rank"># <span class="sort-arrow">↓</span></div>
+                    <div data-sort="name">Company <span class="sort-arrow">↓</span></div>
+                    <div data-sort="city">City <span class="sort-arrow">↓</span></div>
+                    <div data-sort="mcap">Market Cap <span class="sort-arrow">↓</span></div>
+                    <div data-sort="revenue">Revenue <span class="sort-arrow">↓</span></div>
+                    <div data-sort="profit">Profit <span class="sort-arrow">↓</span></div>
+                    <div data-sort="status">Status <span class="sort-arrow">↓</span></div>
+                </div>
+                <div id="rankingsBody">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Treemap Section -->
+        <section class="section">
+            <div class="section-header animate-on-scroll">
+                <div class="section-title-area">
+                    <div class="section-number">03</div>
+                    <div class="section-title-group">
+                        <div class="section-subtitle">Market Share</div>
+                        <h2 class="section-title">MARKET CAP DISTRIBUTION</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="treemap-container animate-on-scroll">
+                <div class="treemap" id="treemap">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section class="section" id="insights">
+            <div class="section-header animate-on-scroll">
+                <div class="section-title-area">
+                    <div class="section-number">04</div>
+                    <div class="section-title-group">
+                        <div class="section-subtitle">The Intelligence</div>
+                        <h2 class="section-title">KEY INSIGHTS</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="insights-grid">
+                <div class="insight-card animate-on-scroll">
+                    <div class="insight-number">01</div>
+                    <h3 class="insight-title">Delhi Wins on Value, Bengaluru on Volume</h3>
+                    <p class="insight-text">With <span class="insight-highlight">₹5.80 Lakh Crore</span>, Delhi-NCR edges out Bengaluru's ₹5.34L Cr. But Bengaluru has <span class="insight-highlight">55% of all companies</span> (11 vs 7).</p>
+                </div>
+                <div class="insight-card animate-on-scroll">
+                    <div class="insight-number">02</div>
+                    <h3 class="insight-title">The Bootstrapped Champion</h3>
+                    <p class="insight-text">Zerodha's <span class="insight-highlight">₹5,496 Cr profit</span> exceeds ALL other companies combined. Zero external funding. Pure discipline.</p>
+                </div>
+                <div class="insight-card animate-on-scroll">
+                    <div class="insight-number">03</div>
+                    <h3 class="insight-title">Mumbai: Quality Over Quantity</h3>
+                    <p class="insight-text">Only 2 companies but <span class="insight-highlight">100% profitable</span>. Nykaa + Dream11 = ₹1,197 Cr profit. Bengaluru's 11 companies? Net negative.</p>
+                </div>
+                <div class="insight-card animate-on-scroll">
+                    <div class="insight-number">04</div>
+                    <h3 class="insight-title">The Zomato Effect</h3>
+                    <p class="insight-text">Remove Zomato and <span class="insight-highlight">Bengaluru leads by ₹1.49L Cr</span>. One company defines Delhi's entire narrative. Toggle above to see it.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="footer-logo">STARTUP ATLAS</div>
+                <p class="footer-desc">India's startup geography, visualized. Tracking the rise of the new economy giants across Bengaluru, Delhi-NCR, and Mumbai.</p>
+            </div>
+            <div class="footer-info">
+                <div class="footer-column">
+                    <h4>Methodology</h4>
+                    <p>20 companies analyzed</p>
+                    <p>Founded since 2005</p>
+                    <p>FY2024 financials</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Sources</h4>
+                    <p>NSE & BSE</p>
+                    <p>Company Filings</p>
+                    <p>Industry Reports</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Updated</h4>
+                    <p>January 2026</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Company Modal -->
+    <div class="modal-overlay" id="companyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" onclick="closeModal()">×</button>
+                <h2 class="modal-company-name" id="modalCompanyName">Company</h2>
+                <div class="modal-company-meta">
+                    <span class="city-pill" id="modalCityPill">City</span>
+                    <span class="company-meta" id="modalMeta">Sector • Year</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-stats-grid" id="modalStats">
+                    <!-- Generated by JS -->
+                </div>
+                <div class="modal-insight" id="modalInsight">
+                    <div class="modal-insight-title">Key Insight</div>
+                    <p class="modal-insight-text" id="modalInsightText">Insight text</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data
+        const companies = [
+            { rank: 1, name: "Flipkart", sector: "E-commerce", year: 2007, city: "bengaluru", mcap: 300000, revenue: 70844, profit: -1494, status: "Private", insight: "India's e-commerce pioneer. Walmart acquired 77% stake for $16B in 2018 - still the largest M&A in Indian tech." },
+            { rank: 2, name: "Zomato", sector: "Food Tech", year: 2008, city: "delhi", mcap: 195200, revenue: 20243, profit: 527, status: "Listed", insight: "The turnaround story of the decade. From ₹1,000+ Cr losses to profitability. Blinkit acquisition was genius." },
+            { rank: 3, name: "Swiggy", sector: "Food Delivery", year: 2014, city: "bengaluru", mcap: 89000, revenue: 11240, profit: -4000, status: "Listed", insight: "Burning ₹4,000 Cr/year but valued at ₹89,000 Cr. The market bets on quick commerce dominance." },
+            { rank: 4, name: "Zerodha", sector: "Fintech", year: 2010, city: "bengaluru", mcap: 87500, revenue: 9372, profit: 5496, status: "Bootstrapped", insight: "THE outlier. Zero external funding. ₹5,496 Cr profit - more than ALL other startups combined. The Kamath brothers built a money machine." },
+            { rank: 5, name: "Info Edge", sector: "Internet", year: 1995, city: "delhi", mcap: 84671, revenue: 2500, profit: 594, status: "Listed", insight: "The OG. Naukri.com since 1997. Early investor in Zomato, PolicyBazaar, Swiggy. Patient capital pays." },
+            { rank: 6, name: "Paytm", sector: "Fintech", year: 2010, city: "delhi", mcap: 82400, revenue: 7718, profit: -609, status: "Listed", insight: "From 97% IPO crash to recovery. RBI crisis survived. Vijay Shekhar Sharma's resilience story." },
+            { rank: 7, name: "PolicyBazaar", sector: "Insurtech", year: 2008, city: "delhi", mcap: 82217, revenue: 3438, profit: 64, status: "Listed", insight: "Finally profitable! India's insurance comparison leader turned the corner after years of losses." },
+            { rank: 8, name: "Razorpay", sector: "Fintech", year: 2014, city: "bengaluru", mcap: 76500, revenue: 2501, profit: 280, status: "Private", insight: "Payments infrastructure backbone. Powers 8M+ businesses. Profitable and growing." },
+            { rank: 9, name: "Nykaa", sector: "Beauty E-com", year: 2012, city: "mumbai", mcap: 72880, revenue: 6386, profit: 397, status: "Listed", insight: "Falguni Nayar built India's beauty empire. Profitable since day one. Mumbai's crown jewel." },
+            { rank: 10, name: "Dream11", sector: "Gaming", year: 2008, city: "mumbai", mcap: 66400, revenue: 5200, profit: 800, status: "Private", insight: "Fantasy sports giant. ₹800 Cr profit. IPL's official partner. Mumbai's profitable unicorn." },
+            { rank: 11, name: "Lenskart", sector: "Eyewear", year: 2008, city: "delhi", mcap: 46500, revenue: 5500, profit: -200, status: "Private", insight: "Omnichannel eyewear. 2000+ stores. ADIA and SoftBank backed. Path to profitability clear." },
+            { rank: 12, name: "Zepto", sector: "Quick Commerce", year: 2020, city: "bengaluru", mcap: 41500, revenue: 4000, profit: -1200, status: "Private", insight: "19-year-old founders. 10-minute delivery. Youngest unicorn founders in Indian history." },
+            { rank: 13, name: "Meesho", sector: "Social Commerce", year: 2015, city: "bengaluru", mcap: 39000, revenue: 7500, profit: -680, status: "Listed", insight: "Bharat's e-commerce. 150M+ transacting users. Reseller model for tier 2-3 India." },
+            { rank: 14, name: "OYO", sector: "Hospitality", year: 2012, city: "delhi", mcap: 36000, revenue: 5389, profit: -800, status: "Private", insight: "Ritesh Agarwal's rollercoaster. From $10B to $2.5B and back. Global hotel chain ambitions." },
+            { rank: 15, name: "Delhivery", sector: "Logistics", year: 2011, city: "delhi", mcap: 30205, revenue: 9423, profit: 138, status: "Listed", insight: "Logistics backbone. Finally profitable. E-commerce growth = Delhivery growth." },
+            { rank: 16, name: "CRED", sector: "Fintech", year: 2018, city: "bengaluru", mcap: 29000, revenue: 2473, profit: -650, status: "Private", insight: "Kunal Shah's premium play. 'CRED coins' and Super Bowl-worthy ads. Monetization pending." },
+            { rank: 17, name: "PhysicsWallah", sector: "Edtech", year: 2016, city: "delhi", mcap: 23200, revenue: 2000, profit: 150, status: "Private", insight: "YouTube to unicorn. Alakh Pandey proved affordable edtech can be profitable." },
+            { rank: 18, name: "Udaan", sector: "B2B E-com", year: 2016, city: "bengaluru", mcap: 20000, revenue: 10000, profit: -600, status: "Private", insight: "B2B trade platform. ₹10,000 Cr GMV. Kiranas love it. Profitability elusive." },
+            { rank: 19, name: "Ola Electric", sector: "EV", year: 2017, city: "bengaluru", mcap: 19205, revenue: 5010, profit: -1584, status: "Listed", insight: "Bhavish Aggarwal's EV bet. #1 e-scooter brand. Factory of the Future in Tamil Nadu." },
+            { rank: 20, name: "Groww", sector: "Investment", year: 2016, city: "bengaluru", mcap: 16600, revenue: 2400, profit: 450, status: "Private", insight: "Retail investing simplified. 8Cr+ users. Profitable! Zerodha's worthy competitor." }
+        ];
+
+        // City aggregations
+        const cityData = {
+            delhi: { name: "Delhi-NCR", color: "delhi", mcap: 580393, companies: 7, profitable: 5, tag: "Market Cap Leader" },
+            bengaluru: { name: "Bengaluru", color: "bengaluru", mcap: 534005, companies: 11, profitable: 4, tag: "Volume Leader" },
+            mumbai: { name: "Mumbai", color: "mumbai", mcap: 139280, companies: 2, profitable: 2, tag: "Profit Champion" }
+        };
+
+        const cityDataWithoutZomato = {
+            delhi: { name: "Delhi-NCR", color: "delhi", mcap: 385193, companies: 6, profitable: 4, tag: "Dethroned" },
+            bengaluru: { name: "Bengaluru", color: "bengaluru", mcap: 534005, companies: 11, profitable: 4, tag: "NEW LEADER" },
+            mumbai: { name: "Mumbai", color: "mumbai", mcap: 139280, companies: 2, profitable: 2, tag: "Profit Champion" }
+        };
+
+        let zomatoEffectActive = true; // ON by default = with Zomato
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initTicker();
+            initParticles();
+            initCounters();
+            initBattleBars();
+            initRankings();
+            initTreemap();
+            initScrollAnimations();
+            initZomatoToggle();
+            initFilters();
+            initNavLinks();
+        });
+
+        // Ticker
+        function initTicker() {
+            const ticker = document.getElementById('ticker');
+            const tickerHTML = companies.map(c => `
+                <div class="ticker-item">
+                    <span class="ticker-city ${c.city}"></span>
+                    <span class="ticker-name">${c.name}</span>
+                    <span class="ticker-value">₹${formatNumber(c.mcap)} Cr</span>
+                </div>
+            `).join('');
+            ticker.innerHTML = tickerHTML + tickerHTML; // Duplicate for seamless loop
+        }
+
+        // Particles
+        function initParticles() {
+            const canvas = document.getElementById('particles');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = [];
+            const colors = ['#00ff88', '#ffd700', '#ff6b35'];
+
+            for (let i = 0; i < 60; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 2 + 0.5,
+                    speedX: (Math.random() - 0.5) * 0.2,
+                    speedY: (Math.random() - 0.5) * 0.2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: Math.random() * 0.4 + 0.1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.speedX;
+                    p.y += p.speedY;
+                    if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fill();
+                });
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Counters
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !entry.target.dataset.animated) {
+                        entry.target.dataset.animated = 'true';
+                        animateCounter(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(c => observer.observe(c));
+        }
+
+        function animateCounter(el) {
+            const target = parseFloat(el.dataset.target);
+            const isDecimal = target % 1 !== 0;
+            const duration = 2000;
+            const start = performance.now();
+
+            function update(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = isDecimal ? (target * eased).toFixed(1) : Math.floor(target * eased).toLocaleString();
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        // Battle Bars
+        function initBattleBars() {
+            renderBattleBars(cityData);
+        }
+
+        function renderBattleBars(data) {
+            const container = document.getElementById('battleBars');
+            const total = Object.values(data).reduce((sum, c) => sum + c.mcap, 0);
+            const sorted = Object.entries(data).sort((a, b) => b[1].mcap - a[1].mcap);
+
+            container.innerHTML = sorted.map(([key, city], i) => {
+                const percent = ((city.mcap / total) * 100).toFixed(1);
+                const isWinner = i === 0;
+                return `
+                    <div class="battle-bar-item">
+                        <div class="battle-bar-header">
+                            <div class="battle-bar-city">
+                                <div class="battle-bar-dot ${city.color}"></div>
+                                <span class="battle-bar-name">${city.name}</span>
+                                ${isWinner ? `<span class="battle-bar-tag winner">#1</span>` : ''}
+                                <span class="battle-bar-tag" style="background:rgba(255,255,255,0.05);color:var(--text-secondary);border:1px solid var(--border-subtle);">${city.tag}</span>
+                            </div>
+                            <div class="battle-bar-values">
+                                <span class="battle-bar-value">₹${(city.mcap / 100000).toFixed(2)}L Cr</span>
+                                <span class="battle-bar-percent">${percent}%</span>
+                            </div>
+                        </div>
+                        <div class="battle-bar-track">
+                            <div class="battle-bar-fill ${city.color}" style="width: ${percent}%">
+                                <span class="battle-bar-companies">${city.companies} companies</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Zomato Toggle - ON = with Zomato, OFF = without Zomato
+        function initZomatoToggle() {
+            const toggle = document.getElementById('zomatoToggle');
+            toggle.addEventListener('click', () => {
+                zomatoEffectActive = !zomatoEffectActive;
+                toggle.classList.toggle('active', zomatoEffectActive);
+
+                if (zomatoEffectActive) {
+                    // WITH Zomato (default)
+                    renderBattleBars(cityData);
+                    document.getElementById('totalMcap').textContent = '₹12.5L Cr';
+                    document.getElementById('avgMcap').textContent = '₹62,684 Cr';
+                } else {
+                    // WITHOUT Zomato
+                    renderBattleBars(cityDataWithoutZomato);
+                    document.getElementById('totalMcap').textContent = '₹10.6L Cr';
+                    document.getElementById('avgMcap').textContent = '₹55,762 Cr';
+                }
+            });
+        }
+
+        // Rankings
+        function initRankings() {
+            renderRankings(companies);
+        }
+
+        function renderRankings(data) {
+            const container = document.getElementById('rankingsBody');
+            container.innerHTML = data.map(c => `
+                <div class="ranking-row ${c.city}" data-company="${c.name}" data-city="${c.city}" data-profitable="${c.profit > 0}">
+                    <div class="rank-num">${String(c.rank).padStart(2, '0')}</div>
+                    <div class="company-info">
+                        <div class="company-name">${c.name}</div>
+                        <div class="company-meta">${c.sector} • ${c.year}</div>
+                    </div>
+                    <div><span class="city-pill ${c.city}">${c.city === 'delhi' ? 'Delhi-NCR' : c.city.charAt(0).toUpperCase() + c.city.slice(1)}</span></div>
+                    <div class="value">₹${formatNumber(c.mcap)} Cr</div>
+                    <div class="value">₹${formatNumber(c.revenue)} Cr</div>
+                    <div class="value ${c.profit >= 0 ? 'profit-positive' : 'profit-negative'}">${c.profit >= 0 ? '₹' + formatNumber(c.profit) : '-₹' + formatNumber(Math.abs(c.profit))} Cr</div>
+                    <div><span class="status-badge">${c.status}</span></div>
+                </div>
+            `).join('');
+
+            // Add click handlers
+            document.querySelectorAll('.ranking-row').forEach(row => {
+                row.addEventListener('click', () => openModal(row.dataset.company));
+            });
+        }
+
+        // Filters
+        function initFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.dataset.filter;
+                    applyFilter();
+                });
+            });
+        }
+
+        function applyFilter() {
+            document.querySelectorAll('.ranking-row').forEach(row => {
+                const city = row.dataset.city;
+                const profitable = row.dataset.profitable === 'true';
+
+                let show = true;
+                if (currentFilter === 'bengaluru') show = city === 'bengaluru';
+                else if (currentFilter === 'delhi') show = city === 'delhi';
+                else if (currentFilter === 'mumbai') show = city === 'mumbai';
+                else if (currentFilter === 'profitable') show = profitable;
+                else if (currentFilter === 'loss') show = !profitable;
+
+                row.classList.toggle('hidden', !show);
+            });
+        }
+
+        // Treemap
+        function initTreemap() {
+            const container = document.getElementById('treemap');
+            const total = companies.reduce((sum, c) => sum + c.mcap, 0);
+
+            // Simple treemap layout
+            container.innerHTML = companies.slice(0, 10).map(c => {
+                const percent = (c.mcap / total) * 100;
+                const size = Math.max(percent * 2, 8);
+                return `
+                    <div class="treemap-item ${c.city}"
+                         style="flex: ${percent}; min-width: ${size}%; min-height: ${Math.max(size * 2, 15)}%;"
+                         onclick="openModal('${c.name}')">
+                        <div class="treemap-name">${c.name}</div>
+                        <div class="treemap-value">₹${(c.mcap / 1000).toFixed(0)}K Cr</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Modal
+        function openModal(companyName) {
+            const company = companies.find(c => c.name === companyName);
+            if (!company) return;
+
+            document.getElementById('modalCompanyName').textContent = company.name;
+            document.getElementById('modalCityPill').className = `city-pill ${company.city}`;
+            document.getElementById('modalCityPill').textContent = company.city === 'delhi' ? 'Delhi-NCR' : company.city.charAt(0).toUpperCase() + company.city.slice(1);
+            document.getElementById('modalMeta').textContent = `${company.sector} • Founded ${company.year}`;
+
+            document.getElementById('modalStats').innerHTML = `
+                <div class="modal-stat">
+                    <div class="modal-stat-label">Market Cap</div>
+                    <div class="modal-stat-value">₹${formatNumber(company.mcap)} Cr</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-label">Revenue FY24</div>
+                    <div class="modal-stat-value">₹${formatNumber(company.revenue)} Cr</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-label">Profit FY24</div>
+                    <div class="modal-stat-value ${company.profit >= 0 ? 'profit-positive' : 'profit-negative'}">${company.profit >= 0 ? '₹' + formatNumber(company.profit) : '-₹' + formatNumber(Math.abs(company.profit))} Cr</div>
+                </div>
+                <div class="modal-stat">
+                    <div class="modal-stat-label">P/S Ratio</div>
+                    <div class="modal-stat-value">${(company.mcap / company.revenue).toFixed(1)}x</div>
+                </div>
+            `;
+
+            document.getElementById('modalInsightText').textContent = company.insight;
+            document.getElementById('companyModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('companyModal').classList.remove('active');
+        }
+
+        document.getElementById('companyModal').addEventListener('click', (e) => {
+            if (e.target.id === 'companyModal') closeModal();
+        });
+
+        // Scroll Animations
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '-50px' });
+
+            document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+        }
+
+        // Nav Links
+        function initNavLinks() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+        }
+
+        // Utility
+        function formatNumber(num) {
+            return num.toLocaleString('en-IN');
+        }
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>

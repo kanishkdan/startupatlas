@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India's Startup Geography | Where Unicorns Are Born</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ink: #0a0a0a;
+            --paper: #f5f2eb;
+            --accent: #ff3d00;
+            --bengaluru: #00c853;
+            --delhi: #ffab00;
+            --mumbai: #ff6d00;
+            --muted: #6b6b6b;
+            --divider: #d4d0c8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Grain Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--paper);
+            border-bottom: 1px solid var(--ink);
+            z-index: 100;
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            height: 100%;
+        }
+
+        .nav-tab {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0 1.5rem;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-tab:hover {
+            color: var(--ink);
+        }
+
+        .nav-tab.active {
+            color: var(--ink);
+        }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .nav-date {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 10rem 2rem 6rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-label::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--muted);
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 900;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            max-width: 1200px;
+        }
+
+        .hero h1 span {
+            display: block;
+        }
+
+        .hero h1 .accent {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--divider);
+        }
+
+        .hero-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-stat-value {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-stat-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-top: 0.5rem;
+        }
+
+        /* Content Sections */
+        .section {
+            display: none;
+            padding: 4rem 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* City Battle Section */
+        .battle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: var(--ink);
+            margin-top: 3rem;
+        }
+
+        .city-card {
+            background: var(--paper);
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .city-card:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .city-card:hover .city-tag {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        .city-rank {
+            font-family: 'Space Mono', monospace;
+            font-size: 8rem;
+            font-weight: 700;
+            position: absolute;
+            top: -1rem;
+            right: 1rem;
+            opacity: 0.08;
+            line-height: 1;
+        }
+
+        .city-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            padding: 0.4rem 0.8rem;
+            background: var(--ink);
+            color: var(--paper);
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .city-name {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .city-metrics {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--divider);
+        }
+
+        .city-card:hover .metric {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .metric-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.6;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .winner-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .bengaluru-card .winner-badge { background: var(--bengaluru); }
+        .delhi-card .winner-badge { background: var(--delhi); }
+        .mumbai-card .winner-badge { background: var(--mumbai); }
+
+        /* Section Headers */
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Rankings Table */
+        .rankings-wrapper {
+            margin-top: 3rem;
+            border: 1px solid var(--ink);
+        }
+
+        .rankings-header {
+            display: grid;
+            grid-template-columns: 60px 2fr 120px 1fr 1fr 1fr 140px;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 1rem 1.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .ranking-row {
+            display: grid;
+            grid-template-columns: 60px 2fr 120px 1fr 1fr 1fr 140px;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--divider);
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .ranking-row:hover {
+            background: rgba(0,0,0,0.03);
+        }
+
+        .ranking-row:last-child {
+            border-bottom: none;
+        }
+
+        .rank-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .company-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .company-meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-top: 0.2rem;
+        }
+
+        .city-pill {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 0.75rem;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .city-pill.bengaluru { background: var(--bengaluru); color: var(--ink); }
+        .city-pill.delhi { background: var(--delhi); color: var(--ink); }
+        .city-pill.mumbai { background: var(--mumbai); color: var(--ink); }
+
+        .value {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .profit-positive { color: var(--bengaluru); }
+        .profit-negative { color: var(--accent); }
+
+        .status-tag {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.3rem 0.6rem;
+            border: 1px solid var(--divider);
+            color: var(--muted);
+        }
+
+        /* Insights Section */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            background: var(--ink);
+            margin-top: 3rem;
+        }
+
+        .insight-card {
+            background: var(--paper);
+            padding: 3rem;
+            position: relative;
+        }
+
+        .insight-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 6rem;
+            font-weight: 700;
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            opacity: 0.06;
+            line-height: 1;
+        }
+
+        .insight-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            max-width: 400px;
+        }
+
+        .insight-text {
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 450px;
+        }
+
+        .insight-highlight {
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        /* Sectors Section */
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .sector-card {
+            border: 1px solid var(--ink);
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sector-card:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .sector-card:hover .sector-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .sector-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .sector-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sector-stats {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+        }
+
+        .sector-card:hover .sector-stats {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .sector-mcap {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--ink);
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-left h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-left p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            max-width: 400px;
+            line-height: 1.7;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-sources {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .rankings-header,
+            .ranking-row {
+                grid-template-columns: 50px 1.5fr 100px 1fr 1fr 1fr;
+            }
+            .rankings-header > *:last-child,
+            .ranking-row > *:last-child {
+                display: none;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .battle-grid {
+                grid-template-columns: 1fr;
+            }
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+            .sectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-tabs {
+                display: none;
+            }
+            .mobile-tabs {
+                display: flex;
+                overflow-x: auto;
+                gap: 0;
+                padding: 0 2rem;
+                border-bottom: 1px solid var(--divider);
+                margin-top: 60px;
+            }
+            .mobile-tab {
+                font-family: 'Space Mono', monospace;
+                font-size: 0.7rem;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 1rem 1.5rem;
+                white-space: nowrap;
+                cursor: pointer;
+                border: none;
+                background: transparent;
+                color: var(--muted);
+                border-bottom: 2px solid transparent;
+            }
+            .mobile-tab.active {
+                color: var(--ink);
+                border-bottom-color: var(--accent);
+            }
+            .hero {
+                padding-top: 8rem;
+            }
+            .rankings-wrapper {
+                overflow-x: auto;
+            }
+            .rankings-header,
+            .ranking-row {
+                min-width: 700px;
+            }
+            .sectors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mobile-tabs {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-tabs {
+                display: flex;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--paper);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--divider);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="logo-dot"></span>
+                STARTUP ATLAS
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-tab="overview">Overview</button>
+                <button class="nav-tab" data-tab="cities">City Battle</button>
+                <button class="nav-tab" data-tab="rankings">Rankings</button>
+                <button class="nav-tab" data-tab="sectors">Sectors</button>
+                <button class="nav-tab" data-tab="insights">Insights</button>
+            </div>
+            <div class="nav-date">JAN 2026</div>
+        </div>
+    </nav>
+
+    <div class="mobile-tabs">
+        <button class="mobile-tab active" data-tab="overview">Overview</button>
+        <button class="mobile-tab" data-tab="cities">Cities</button>
+        <button class="mobile-tab" data-tab="rankings">Rankings</button>
+        <button class="mobile-tab" data-tab="sectors">Sectors</button>
+        <button class="mobile-tab" data-tab="insights">Insights</button>
+    </div>
+
+    <!-- Overview Section -->
+    <section id="overview" class="section active">
+        <div class="hero">
+            <div class="hero-label">India's New Economy Report</div>
+            <h1>
+                <span>Where India's</span>
+                <span><span class="accent">Unicorns</span></span>
+                <span>Are Born</span>
+            </h1>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">₹12.5L Cr</div>
+                    <div class="hero-stat-label">Total Market Cap</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">20</div>
+                    <div class="hero-stat-label">Companies Analyzed</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">3</div>
+                    <div class="hero-stat-label">Cities Compared</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">55%</div>
+                    <div class="hero-stat-label">Profitable</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 0 2rem; max-width: 1600px; margin: 0 auto;">
+            <div class="battle-grid">
+                <div class="city-card delhi-card">
+                    <div class="city-rank">01</div>
+                    <div class="winner-badge">🏆</div>
+                    <div class="city-tag">Market Cap Leader</div>
+                    <div class="city-name">Delhi-NCR</div>
+                    <div class="city-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Market Cap</span>
+                            <span class="metric-value">₹5.80L Cr</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Companies</span>
+                            <span class="metric-value">7</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Profitable</span>
+                            <span class="metric-value">71%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="city-card bengaluru-card">
+                    <div class="city-rank">02</div>
+                    <div class="winner-badge">🚀</div>
+                    <div class="city-tag">Startup Capital</div>
+                    <div class="city-name">Bengaluru</div>
+                    <div class="city-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Market Cap</span>
+                            <span class="metric-value">₹5.34L Cr</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Companies</span>
+                            <span class="metric-value">11</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Profitable</span>
+                            <span class="metric-value">36%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="city-card mumbai-card">
+                    <div class="city-rank">03</div>
+                    <div class="winner-badge">💰</div>
+                    <div class="city-tag">Profit Champion</div>
+                    <div class="city-name">Mumbai</div>
+                    <div class="city-metrics">
+                        <div class="metric">
+                            <span class="metric-label">Market Cap</span>
+                            <span class="metric-value">₹1.39L Cr</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Companies</span>
+                            <span class="metric-value">2</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Profitable</span>
+                            <span class="metric-value">100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cities Section -->
+    <section id="cities" class="section">
+        <div class="section-header">
+            <div class="section-number">01</div>
+            <h2 class="section-title">The City Battle</h2>
+        </div>
+
+        <div class="battle-grid" style="margin-top: 2rem;">
+            <div class="city-card delhi-card">
+                <div class="city-rank">01</div>
+                <div class="winner-badge">🏆</div>
+                <div class="city-tag">Highest Market Cap</div>
+                <div class="city-name">Delhi-NCR</div>
+                <div class="city-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Total Market Cap</span>
+                        <span class="metric-value">₹5,80,393 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Avg per Company</span>
+                        <span class="metric-value">₹82,913 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Revenue FY24</span>
+                        <span class="metric-value">₹56,011 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Net Profit FY24</span>
+                        <span class="metric-value">-₹63 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">% of Total</span>
+                        <span class="metric-value">46.3%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="city-card bengaluru-card">
+                <div class="city-rank">02</div>
+                <div class="winner-badge">🚀</div>
+                <div class="city-tag">Most Companies</div>
+                <div class="city-name">Bengaluru</div>
+                <div class="city-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Total Market Cap</span>
+                        <span class="metric-value">₹5,34,005 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Avg per Company</span>
+                        <span class="metric-value">₹48,546 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Revenue FY24</span>
+                        <span class="metric-value">₹1,24,740 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Net Profit FY24</span>
+                        <span class="metric-value">-₹3,485 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">% of Total</span>
+                        <span class="metric-value">42.6%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="city-card mumbai-card">
+                <div class="city-rank">03</div>
+                <div class="winner-badge">💰</div>
+                <div class="city-tag">Best Profitability</div>
+                <div class="city-name">Mumbai</div>
+                <div class="city-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Total Market Cap</span>
+                        <span class="metric-value">₹1,39,280 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Avg per Company</span>
+                        <span class="metric-value">₹69,640 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Revenue FY24</span>
+                        <span class="metric-value">₹11,586 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Net Profit FY24</span>
+                        <span class="metric-value">₹1,197 Cr</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">% of Total</span>
+                        <span class="metric-value">11.1%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rankings Section -->
+    <section id="rankings" class="section">
+        <div class="section-header">
+            <div class="section-number">02</div>
+            <h2 class="section-title">Complete Rankings</h2>
+        </div>
+
+        <div class="rankings-wrapper">
+            <div class="rankings-header">
+                <div>#</div>
+                <div>Company</div>
+                <div>City</div>
+                <div>Market Cap</div>
+                <div>Revenue</div>
+                <div>Profit</div>
+                <div>Status</div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">01</div>
+                <div><div class="company-name">Flipkart</div><div class="company-meta">E-commerce • 2007</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹3,00,000 Cr</div>
+                <div class="value">₹70,844 Cr</div>
+                <div class="value profit-negative">-₹1,494 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">02</div>
+                <div><div class="company-name">Zomato (Eternal)</div><div class="company-meta">Food Tech • 2008</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹1,95,200 Cr</div>
+                <div class="value">₹20,243 Cr</div>
+                <div class="value profit-positive">₹527 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">03</div>
+                <div><div class="company-name">Swiggy</div><div class="company-meta">Food Delivery • 2014</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹89,000 Cr</div>
+                <div class="value">₹11,240 Cr</div>
+                <div class="value profit-negative">-₹4,000 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">04</div>
+                <div><div class="company-name">Zerodha</div><div class="company-meta">Fintech • 2010</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹87,500 Cr</div>
+                <div class="value">₹9,372 Cr</div>
+                <div class="value profit-positive">₹5,496 Cr</div>
+                <div><span class="status-tag">Bootstrapped</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">05</div>
+                <div><div class="company-name">Info Edge</div><div class="company-meta">Internet • 1995</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹84,671 Cr</div>
+                <div class="value">₹2,500 Cr</div>
+                <div class="value profit-positive">₹594 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">06</div>
+                <div><div class="company-name">Paytm</div><div class="company-meta">Fintech • 2010</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹82,400 Cr</div>
+                <div class="value">₹7,718 Cr</div>
+                <div class="value profit-negative">-₹609 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">07</div>
+                <div><div class="company-name">PolicyBazaar</div><div class="company-meta">Insurtech • 2008</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹82,217 Cr</div>
+                <div class="value">₹3,438 Cr</div>
+                <div class="value profit-positive">₹64 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">08</div>
+                <div><div class="company-name">Razorpay</div><div class="company-meta">Fintech • 2014</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹76,500 Cr</div>
+                <div class="value">₹2,501 Cr</div>
+                <div class="value profit-positive">₹280 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">09</div>
+                <div><div class="company-name">Nykaa</div><div class="company-meta">Beauty E-com • 2012</div></div>
+                <div><span class="city-pill mumbai">Mumbai</span></div>
+                <div class="value">₹72,880 Cr</div>
+                <div class="value">₹6,386 Cr</div>
+                <div class="value profit-positive">₹397 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">10</div>
+                <div><div class="company-name">Dream11</div><div class="company-meta">Gaming • 2008</div></div>
+                <div><span class="city-pill mumbai">Mumbai</span></div>
+                <div class="value">₹66,400 Cr</div>
+                <div class="value">₹5,200 Cr</div>
+                <div class="value profit-positive">₹800 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">11</div>
+                <div><div class="company-name">Lenskart</div><div class="company-meta">Eyewear • 2008</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹46,500 Cr</div>
+                <div class="value">₹5,500 Cr</div>
+                <div class="value profit-negative">-₹200 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">12</div>
+                <div><div class="company-name">Zepto</div><div class="company-meta">Quick Commerce • 2020</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹41,500 Cr</div>
+                <div class="value">₹4,000 Cr</div>
+                <div class="value profit-negative">-₹1,200 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">13</div>
+                <div><div class="company-name">Meesho</div><div class="company-meta">Social Commerce • 2015</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹39,000 Cr</div>
+                <div class="value">₹7,500 Cr</div>
+                <div class="value profit-negative">-₹680 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">14</div>
+                <div><div class="company-name">OYO</div><div class="company-meta">Hospitality • 2012</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹36,000 Cr</div>
+                <div class="value">₹5,389 Cr</div>
+                <div class="value profit-negative">-₹800 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">15</div>
+                <div><div class="company-name">Delhivery</div><div class="company-meta">Logistics • 2011</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹30,205 Cr</div>
+                <div class="value">₹9,423 Cr</div>
+                <div class="value profit-positive">₹138 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">16</div>
+                <div><div class="company-name">CRED</div><div class="company-meta">Fintech • 2018</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹29,000 Cr</div>
+                <div class="value">₹2,473 Cr</div>
+                <div class="value profit-negative">-₹650 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">17</div>
+                <div><div class="company-name">PhysicsWallah</div><div class="company-meta">Edtech • 2016</div></div>
+                <div><span class="city-pill delhi">Delhi-NCR</span></div>
+                <div class="value">₹23,200 Cr</div>
+                <div class="value">₹2,000 Cr</div>
+                <div class="value profit-positive">₹150 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">18</div>
+                <div><div class="company-name">Udaan</div><div class="company-meta">B2B E-com • 2016</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹20,000 Cr</div>
+                <div class="value">₹10,000 Cr</div>
+                <div class="value profit-negative">-₹600 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">19</div>
+                <div><div class="company-name">Ola Electric</div><div class="company-meta">EV • 2017</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹19,205 Cr</div>
+                <div class="value">₹5,010 Cr</div>
+                <div class="value profit-negative">-₹1,584 Cr</div>
+                <div><span class="status-tag">Listed</span></div>
+            </div>
+            <div class="ranking-row">
+                <div class="rank-num">20</div>
+                <div><div class="company-name">Groww</div><div class="company-meta">Investment • 2016</div></div>
+                <div><span class="city-pill bengaluru">Bengaluru</span></div>
+                <div class="value">₹16,600 Cr</div>
+                <div class="value">₹2,400 Cr</div>
+                <div class="value profit-positive">₹450 Cr</div>
+                <div><span class="status-tag">Private</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sectors Section -->
+    <section id="sectors" class="section">
+        <div class="section-header">
+            <div class="section-number">03</div>
+            <h2 class="section-title">By Sector</h2>
+        </div>
+
+        <div class="sectors-grid">
+            <div class="sector-card">
+                <span class="sector-icon">💳</span>
+                <div class="sector-name">Fintech</div>
+                <div class="sector-stats">6 companies</div>
+                <div class="sector-mcap">₹3.74L Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🛒</span>
+                <div class="sector-name">E-commerce</div>
+                <div class="sector-stats">5 companies</div>
+                <div class="sector-mcap">₹4.77L Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🍔</span>
+                <div class="sector-name">Food Tech</div>
+                <div class="sector-stats">3 companies</div>
+                <div class="sector-mcap">₹3.26L Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🛡️</span>
+                <div class="sector-name">Insurtech</div>
+                <div class="sector-stats">1 company</div>
+                <div class="sector-mcap">₹82K Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🎮</span>
+                <div class="sector-name">Gaming</div>
+                <div class="sector-stats">1 company</div>
+                <div class="sector-mcap">₹66K Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🚚</span>
+                <div class="sector-name">Logistics</div>
+                <div class="sector-stats">1 company</div>
+                <div class="sector-mcap">₹30K Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">🔌</span>
+                <div class="sector-name">Electric Vehicles</div>
+                <div class="sector-stats">1 company</div>
+                <div class="sector-mcap">₹19K Cr</div>
+            </div>
+            <div class="sector-card">
+                <span class="sector-icon">📚</span>
+                <div class="sector-name">Edtech</div>
+                <div class="sector-stats">1 company</div>
+                <div class="sector-mcap">₹23K Cr</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section id="insights" class="section">
+        <div class="section-header">
+            <div class="section-number">04</div>
+            <h2 class="section-title">Key Insights</h2>
+        </div>
+
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-number">01</div>
+                <div class="insight-title">Delhi-NCR wins on Value, Bengaluru on Volume</div>
+                <p class="insight-text">With <span class="insight-highlight">₹5.80 Lakh Crore</span> in total market cap, Delhi-NCR edges out Bengaluru's ₹5.34L Cr. However, Bengaluru dominates in sheer numbers with <span class="insight-highlight">55% of all top companies</span> calling it home.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-number">02</div>
+                <div class="insight-title">The Bootstrapped Champion</div>
+                <p class="insight-text">Zerodha's <span class="insight-highlight">₹5,496 Cr profit</span> in FY24 exceeds the combined profits of all other companies. Built without external funding, it proves that disciplined growth beats VC-fueled hypergrowth.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-number">03</div>
+                <div class="insight-title">Mumbai: Quality Over Quantity</div>
+                <p class="insight-text">With only 2 companies, Mumbai has a <span class="insight-highlight">100% profitability rate</span>. Both Nykaa and Dream11 are profitable, compared to just 36% for Bengaluru companies. Financial discipline wins.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-number">04</div>
+                <div class="insight-title">The Zomato Effect</div>
+                <p class="insight-text">Zomato's <span class="insight-highlight">₹1.95L Cr market cap</span> single-handedly propels Delhi-NCR to the top. Without Zomato, Bengaluru would lead by a significant margin. One company can define a city's startup narrative.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-left">
+                <h3>Methodology</h3>
+                <p>Analysis covers India's 20 most valuable new-age companies founded since 2005. Market cap data is from NSE/BSE for listed companies and last funding valuation for private companies. Financial data is from FY2024 annual reports.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-label">Data Sources</div>
+                <div class="footer-sources">NSE • BSE • Company Filings • Industry Reports</div>
+                <div class="footer-label" style="margin-top: 1rem;">Last Updated</div>
+                <div class="footer-sources">January 2026</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab switching functionality
+        const tabs = document.querySelectorAll('.nav-tab, .mobile-tab');
+        const sections = document.querySelectorAll('.section');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.dataset.tab;
+
+                // Update active tab
+                document.querySelectorAll('.nav-tab, .mobile-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll(`[data-tab="${targetTab}"]`).forEach(t => t.classList.add('active'));
+
+                // Show corresponding section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === targetTab) {
+                        section.classList.add('active');
+                    }
+                });
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Add entrance animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.city-card, .insight-card, .sector-card, .ranking-row').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
